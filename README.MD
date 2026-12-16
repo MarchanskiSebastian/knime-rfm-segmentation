@@ -137,3 +137,19 @@ Counted customers per segment.
 ---
 
 ## Project Structure
+
+```
+data.csv        — UCI Online Retail transactions (source data)
+image*.png      — workflow and node configuration screenshots
+README.MD
+```
+
+The KNIME workflow itself (`.knwf` export) is not in the repository yet.
+
+## Known Limitations
+
+- **Frequency counts invoice lines, not invoices**: Count of InvoiceNo counts every product line,
+  so a customer with one order of 30 products gets F = 30. Unique count of InvoiceNo gives the
+  number of orders.
+- **Cancellations are not removed**: invoices starting with `C` (negative Quantity) stay in the
+  data, so they lower Monetary and raise Frequency. Filtering them out leaves 4,339 customers.
